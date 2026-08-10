@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>A Little Plan for Adrija 🌸</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="floating-hearts">
+    <span>♡</span>
+    <span>♡</span>
+    <span>♡</span>
+    <span>♡</span>
+    <span>♡</span>
+    <span>♡</span>
+</div>
+
+
+<!-- PAGE 1 -->
+
+<section class="screen active" id="welcomePage">
+
+    <div class="card">
+
+        <div class="top-icon">🌸</div>
+
+        <p class="small-title">A tiny question for you...</p>
+
+        <h1>Hey Adrija 😌</h1>
+
+        <p class="message">
+            We've only talked for a week...
+            but somehow our conversations became
+            pretty fun already 😂
+        </p>
+
+        <p class="message">
+            So I have a very serious question...
+        </p>
+
+        <h2>
+            Wanna go outside and spend some time? 👀
+        </h2>
+
+        <p class="soft-text">
+            Don't worry, this is not an exam. 😂
+        </p>
+
+        <div class="first-buttons">
+
+            <button class="yes-button" onclick="sayYes()">
+                YES 😎
+            </button>
+
+            <button class="maybe-button" onclick="sayMaybe()">
+                MAYBE 🤭
+            </button>
+
+        </div>
+
+        <p id="maybeMessage"></p>
+
+    </div>
+
+</section>
+
+
+
+<!-- PAGE 2 -->
+
+<section class="screen" id="busyPage">
+
+    <div class="card">
+
+        <div class="top-icon">🏢</div>
+
+        <p class="small-title">Important investigation</p>
+
+        <h1>Adrija's Schedule 😂</h1>
+
+        <p class="message">
+            I know you're sometimes busy with
+            your father's business meetings
+            and other things.
+        </p>
+
+        <p class="message">
+            So finding one free day might require
+            <b>NASA-level calculations.</b> 🚀
+        </p>
+
+        <h2>
+            How's your schedule usually?
+        </h2>
+
+        <div class="vertical-options">
+
+            <button onclick="chooseSchedule('Mostly free 🌸')">
+                🌸 Mostly free
+            </button>
+
+            <button onclick="chooseSchedule('Busy around 3 days 🏢')">
+                🏢 Busy around 3 days
+            </button>
+
+            <button onclick="chooseSchedule('Schedule changes randomly 🤯')">
+                🤯 Schedule changes randomly
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- PAGE 3 -->
+
+<section class="screen" id="datePage">
+
+    <div class="card">
+
+        <div class="top-icon">📅</div>
+
+        <p class="small-title">Mission planning</p>
+
+        <h1>Pick a day 🌸</h1>
+
+        <p class="message">
+            Choose a date that doesn't
+            clash with your CEO meetings. 😂
+        </p>
+
+        <input type="date" id="dateInput">
+
+        <button class="main-button" onclick="saveDate()">
+            DATE LOCKED 🔒
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- PAGE 4 -->
+
+<section class="screen" id="timePage">
+
+    <div class="card">
+
+        <div class="top-icon">🕐</div>
+
+        <p class="small-title">Operation: Don't Be Late 😂</p>
+
+        <h1>What time?</h1>
+
+        <p class="message">
+            Select the time carefully.
+            "I'm coming" doesn't count as a time. 😭
+        </p>
+
+        <div class="time-selector">
+
+            <select id="hourInput">
+                <option value="">Hour</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10">10</option>
+                <option value="11">11</option>
+                <option value="12">12</option>
+            </select>
+
+            <span>:</span>
+
+            <select id="minuteInput">
+                <option value="">Min</option>
+                <option value="00">00</option>
+                <option value="15">15</option>
+                <option value="30">30</option>
+                <option value="45">45</option>
+            </select>
+
+            <select id="ampmInput">
+                <option value="">AM / PM</option>
+                <option value="AM">AM</option>
+                <option value="PM">PM</option>
+            </select>
+
+        </div>
+
+        <button class="main-button" onclick="saveTime()">
+            TIME CONFIRMED ⏰
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- PAGE 5 FUNNY QUESTION -->
+
+<section class="screen" id="funnyPage">
+
+    <div class="card">
+
+        <div class="top-icon">😂</div>
+
+        <p class="small-title">Very serious research</p>
+
+        <h1>Important Question</h1>
+
+        <p class="big-question">
+            Who will talk more? 🤨
+        </p>
+
+        <div class="vertical-options">
+
+            <button onclick="answerFunny('Obviously me 😎')">
+                😎 Obviously me
+            </button>
+
+            <button onclick="answerFunny('Obviously you 😂')">
+                😂 Obviously you
+            </button>
+
+            <button onclick="answerFunny('Both of us 💀')">
+                💀 Both of us
+            </button>
+
+        </div>
+
+        <p id="funnyAnswer"></p>
+
+    </div>
+
+</section>
+
+
+
+<!-- PAGE 6 VIBE -->
+
+<section class="screen" id="vibePage">
+
+    <div class="card">
+
+        <div class="top-icon">🎀</div>
+
+        <h1>What's the vibe?</h1>
+
+        <p class="message">
+            Choose your preferred level of chaos. 😂
+        </p>
+
+        <div class="choice-grid">
+
+            <button onclick="chooseVibe('😂 Laughing & Talking')">
+                😂
+                <br>
+                Laughing & Talking
+            </button>
+
+            <button onclick="chooseVibe('☕ Chill & Peaceful')">
+                ☕
+                <br>
+                Chill & Peaceful
+            </button>
+
+            <button onclick="chooseVibe('🌆 Evening Outing')">
+                🌆
+                <br>
+                Evening Outing
+            </button>
+
+            <button onclick="chooseVibe('🍕 Food Adventure')">
+                🍕
+                <br>
+                Food Adventure
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- PAGE 7 FUCHKA -->
+
+<section class="screen" id="fuchkaPage">
+
+    <div class="card">
+
+        <div class="top-icon">🌶️</div>
+
+        <p class="small-title">
+            FUCHKA COMPATIBILITY TEST
+        </p>
+
+        <h1>Very important 🤤</h1>
+
+        <p class="big-question">
+            How many fuchkas are enough?
+        </p>
+
+        <div class="vertical-options">
+
+            <button onclick="chooseFuchka('10 is just the beginning 🤤')">
+                🤤 10 is just the beginning
+            </button>
+
+            <button onclick="chooseFuchka('As many as possible 😋')">
+                😋 As many as possible
+            </button>
+
+            <button onclick="chooseFuchka('I need water after 5 😭')">
+                😭 I need water after 5
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- PAGE 8 FRIENDSHIP AGREEMENT -->
+
+<section class="screen" id="agreementPage">
+
+    <div class="card">
+
+        <div class="top-icon">🤝</div>
+
+        <p class="small-title">Official document</p>
+
+        <h1>Friendship Agreement™</h1>
+
+        <p class="message">
+            Please read the terms and conditions
+            before proceeding. 😂
+        </p>
+
+        <div class="agreement">
+
+            <p>☑ No awkwardness allowed</p>
+
+            <p>☑ Unlimited bak-bak permitted</p>
+
+            <p>☑ Fuchka is basically mandatory</p>
+
+            <p>☑ Bad jokes must be tolerated</p>
+
+            <p>☑ Laughing at each other is legal</p>
+
+            <p>☑ Cancellation allowed... 😌</p>
+
+        </div>
+
+        <button class="main-button" onclick="showSecret()">
+            I ACCEPT THESE TERMS 😂
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- PAGE 9 SECRET -->
+
+<section class="screen" id="secretPage">
+
+    <div class="card">
+
+        <div class="envelope" onclick="openSecret()">
+            💌
+        </div>
+
+        <p class="small-title">
+            One last thing...
+        </p>
+
+        <h1>
+            Secret Message 👀
+        </h1>
+
+        <p class="message">
+            Click the envelope.
+            Don't be scared. 😂
+        </p>
+
+        <button class="main-button" onclick="openSecret()">
+            OPEN IT 💌
+        </button>
+
+        <p id="secretMessage"></p>
+
+        <button
+            id="continueButton"
+            class="main-button hidden"
+            onclick="showFinal()">
+
+            SEE OUR LITTLE PLAN ✨
+
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- FINAL PAGE -->
+
+<section class="screen" id="finalPage">
+
+    <div class="final-wrapper">
+
+        <div class="sparkle sparkle1">✦</div>
+        <div class="sparkle sparkle2">✧</div>
+        <div class="sparkle sparkle3">✦</div>
+        <div class="sparkle sparkle4">♡</div>
+
+        <div class="final-card">
+
+            <div class="final-top">
+                ✨ OFFICIAL OUTING PLAN ✨
+            </div>
+
+            <div class="final-heart">
+                💗
+            </div>
+
+            <p class="final-small">
+                CREATED FOR
+            </p>
+
+            <h1 class="final-name">
+                Adrija 🌸
+            </h1>
+
+            <p class="final-intro">
+                After extensive research,
+                schedule calculations and
+                fuchka negotiations...
+                <br><br>
+                We finally have a plan. 😂
+            </p>
+
+            <div class="gold-line">
+                <span>✦</span>
+            </div>
+
+
+            <div class="beautiful-plan">
+
+                <div class="beautiful-row">
+
+                    <div class="detail-icon">📅</div>
+
+                    <div class="detail-content">
+
+                        <span>DATE</span>
+
+                        <strong id="finalDate">-</strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="beautiful-row">
+
+                    <div class="detail-icon">🕐</div>
+
+                    <div class="detail-content">
+
+                        <span>TIME</span>
+
+                        <strong id="finalTime">-</strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="beautiful-row">
+
+                    <div class="detail-icon">😂</div>
+
+                    <div class="detail-content">
+
+                        <span>TALKING STATUS</span>
+
+                        <strong id="finalFunny">-</strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="beautiful-row">
+
+                    <div class="detail-icon">🎀</div>
+
+                    <div class="detail-content">
+
+                        <span>THE VIBE</span>
+
+                        <strong id="finalVibe">-</strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="beautiful-row">
+
+                    <div class="detail-icon">🌶️</div>
+
+                    <div class="detail-content">
+
+                        <span>FUCHKA PLAN</span>
+
+                        <strong id="finalFuchka">-</strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="final-quote">
+
+                "No complicated plan...<br>
+
+                just some food,
+                random conversations,
+                stupid jokes,
+                and a good time." 😂🌷
+
+            </div>
+
+
+            <button
+                class="grand-button"
+                onclick="celebrate()">
+
+                LET'S MAKE IT A MEMORY ❤️
+
+            </button>
+
+
+            <p
+                id="celebrationMessage"
+                class="celebration">
+            </p>
+
+
+            <div class="final-footer">
+
+                Friendship mode: ACTIVATED 🤝😂
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
